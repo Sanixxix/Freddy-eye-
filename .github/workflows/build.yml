@@ -5,10 +5,12 @@ on: [workflow_dispatch, push]
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
-      - run: unzip -o FreddyEye.zip
+      - name: Extract project
+        run: unzip -o FreddyEye.zip
 
       - uses: actions/setup-java@v4
         with:
@@ -19,10 +21,16 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - run: cd FreddyEye && gradle assembleDebug
+      - name: Build APK
+        run: cd FreddyEye && gradle assembleDebug
 
-      - uses: actions/upload-artifact@v4
+      - name: Find APK
+        run: find . -name "*.apk"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
           name: FreddyEye-APK
-          path: FreddyEye/app/build/outputs/apk/debug/*.apk
+          path: '**/*.apk'
+          if-no-files-found: error
           
