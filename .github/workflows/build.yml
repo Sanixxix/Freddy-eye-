@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Extract project
-        run: unzip -o FreddyEye.zip
+        run: unzip -o SpringBonnieEye.zip
 
       - uses: actions/setup-java@v4
         with:
